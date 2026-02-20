@@ -17,6 +17,7 @@ def main() -> None:
     cut.add_argument("--pad", type=float, default=0.40, help="Seconds padding around a hit")
     cut.add_argument("--merge-gap", type=float, default=0.50, help="Merge bad ranges within this gap (sec)")
     cut.add_argument("--min-bad-hits", type=int, default=2, help="Require N consecutive hits to flag")
+    cut.add_argument("--dry-run", action="store_true", help="Only report detected ranges.")
 
     args = parser.parse_args()
 
@@ -30,4 +31,5 @@ def main() -> None:
             merge_gap=args.merge_gap,
             min_bad_hits=args.min_bad_hits,
         )
+
 

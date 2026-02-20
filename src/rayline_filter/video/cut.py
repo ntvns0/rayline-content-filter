@@ -43,6 +43,7 @@ def cut_video(
     pad: float,
     merge_gap: float,
     min_bad_hits: int,
+    dry_run: bool = False,
 ) -> None:
     if not os.path.exists(input_path):
         raise FileNotFoundError(input_path)
@@ -62,9 +63,34 @@ def cut_video(
         bad = merge_ranges(hit_times, pad=pad, merge_gap=merge_gap)
         safe = invert_ranges(bad, dur)
 
+
+        if not bad:
+          print("No NSFW segments detected. Copying original without re-encoding.")
+          run(
+              [
+                  "ffmpeg",
+                  "-hide_banner",
+                  "-loglevel",
+                  "error",
+                  "-i",
+                  input_path,
+                  "-c",
+                  "copy",
+                  output_path,
+                  "-y",
+              ]
+          )
+          print(f"Saved: {output_path}")
+          return
+
+
         print(
             f"Duration: {dur:.2f}s | hits(after min-bad-hits): {len(hit_times)} | bad ranges: {len(bad)} | safe ranges: {len(safe)}"
         )
+        if dry_run:
+          print("Dry run only. No file written.")
+          return
+
         for s, e in bad[:10]:
             print(f"  BAD {s:.2f} - {e:.2f}")
         if not safe:
