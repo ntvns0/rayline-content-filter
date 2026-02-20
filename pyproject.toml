@@ -1,0 +1,22 @@
+[project]
+name = "rayline-content-filter"
+version = "0.1.0"
+description = "Local-first nudity/NSFW detection and video sanitization tools."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "numpy",
+  "pillow",
+  "opennsfw2",
+  "tensorflow-cpu",
+]
+
+[project.scripts]
+rayline-filter = "rayline_filter.cli:main"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.black]
+line-length = 100
