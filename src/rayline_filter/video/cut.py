@@ -87,12 +87,14 @@ def cut_video(
         print(
             f"Duration: {dur:.2f}s | hits(after min-bad-hits): {len(hit_times)} | bad ranges: {len(bad)} | safe ranges: {len(safe)}"
         )
-        if dry_run:
-          print("Dry run only. No file written.")
-          return
 
         for s, e in bad[:10]:
             print(f"  BAD {s:.2f} - {e:.2f}")
+
+        if dry_run:
+          print(f"Dry run only. Would write: {output_path}")
+          return
+
         if not safe:
             raise RuntimeError("No safe ranges left. Raise threshold or lower pad/min_bad_hits.")
 
